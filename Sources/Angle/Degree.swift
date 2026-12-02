@@ -140,6 +140,7 @@ extension Tagged::Tagged where Tag == Angle.Degree, Underlying: Swift::Numeric {
 
 extension Tagged::Tagged where Tag == Angle.Degree, Underlying: FloatingPoint {
 
+    @_disfavoredOverload
     @inlinable
     public static func / (lhs: Self, rhs: Underlying) -> Self {
         Self(_unchecked: lhs.underlying / rhs)
