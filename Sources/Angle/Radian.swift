@@ -1,8 +1,6 @@
 public import Rational
 public import Tagged
 
-public typealias Radian<Scalar> = Angle.Radian.Value<Scalar>
-
 extension Tagged::Tagged where Tag == Angle.Radian, Underlying: BinaryFloatingPoint {
 
     @inlinable
@@ -16,26 +14,26 @@ extension Angle.Radian {
         internal init() {}
 
         @inlinable
-        public var full: Radian<Scalar> { Radian(_unchecked: .pi) }
+        public var full: Angle.Radian.Value<Scalar> { Angle.Radian.Value(_unchecked: .pi) }
 
         @inlinable
-        public var half: Radian<Scalar> { Radian(_unchecked: .pi / 2) }
+        public var half: Angle.Radian.Value<Scalar> { Angle.Radian.Value(_unchecked: .pi / 2) }
 
         @inlinable
-        public var quarter: Radian<Scalar> { Radian(_unchecked: .pi / 4) }
+        public var quarter: Angle.Radian.Value<Scalar> { Angle.Radian.Value(_unchecked: .pi / 4) }
 
         @inlinable
-        public var two: Radian<Scalar> { Radian(_unchecked: .pi * 2) }
+        public var two: Angle.Radian.Value<Scalar> { Angle.Radian.Value(_unchecked: .pi * 2) }
 
         @inlinable
-        public var third: Radian<Scalar> { Radian(_unchecked: .pi / 3) }
+        public var third: Angle.Radian.Value<Scalar> { Angle.Radian.Value(_unchecked: .pi / 3) }
 
         @inlinable
-        public var sixth: Radian<Scalar> { Radian(_unchecked: .pi / 6) }
+        public var sixth: Angle.Radian.Value<Scalar> { Angle.Radian.Value(_unchecked: .pi / 6) }
 
-        public func fraction(_ coefficient: Rational) -> Radian<Scalar> {
+        public func fraction(_ coefficient: Rational) -> Angle.Radian.Value<Scalar> {
             let value = coefficient.scaledApproximation(as: Scalar.self)
-            return Radian(
+            return Angle.Radian.Value(
                 _unchecked: Scalar(
                     sign: .plus,
                     exponent: Scalar.Exponent(clamping: value.exponent),
@@ -49,15 +47,7 @@ extension Angle.Radian {
 extension Tagged::Tagged where Tag == Angle.Radian, Underlying: BinaryFloatingPoint {
 
     @inlinable
-    public init(degrees: Degree<Underlying>) {
-        self.init(_unchecked: degrees.underlying * .pi / 180)
-    }
-}
-
-extension Tagged::Tagged where Tag == Angle.Radian, Underlying: BinaryFloatingPoint {
-
-    @inlinable
-    public var degrees: Degree<Underlying> {
-        Degree(radians: self)
+    public var degrees: Angle.Degree.Value<Underlying> {
+        Angle.Degree.Value(_unchecked: underlying * 180 / .pi)
     }
 }

@@ -1,6 +1,6 @@
 # angle
 
-Use this package when a value is a plane angle and its unit must not be lost: measures tagged as radians or degrees, exact rational fractions of π or of a right, straight or full angle, normalization into one turn, quarter-turn phases, and directed angular sweeps. Start from `Angle.Radian.Value<Scalar>` (spelled `Radian<Scalar>`) and `Angle.Degree.Value<Scalar>` (spelled `Degree<Scalar>`); use `Angle.Phase` for angles that are multiples of 90° and `Angle.Sweep<Scalar>` for a signed span starting at an angle. Rotations as transforms belong in swift-rotation, and arcs of a curve in swift-arc, both of which build on this package.
+Use this package when a value is a plane angle and its unit must not be lost: measures tagged as radians or degrees, exact rational fractions of π or of a right, straight or full angle, normalization into one turn, quarter-turn phases, and directed angular sweeps. Start from `Angle.Radian.Value<Scalar>` and `Angle.Degree.Value<Scalar>`, and convert between them with `radians` and `degrees`; use `Angle.Phase` for angles that are multiples of 90° and `Angle.Sweep<Scalar>` for a signed span starting at an angle. Rotations as transforms belong in swift-rotation, and arcs of a curve in swift-arc, both of which build on this package.
 
 ## Laws
 

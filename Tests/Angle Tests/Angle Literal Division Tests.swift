@@ -20,7 +20,7 @@ extension `Angle Literal Division Tests` {
 
         @Test
         func `Dividing a degree value by a scalar still scales its measure`() {
-            let d = Degree<Double>(_unchecked: 90)
+            let d = Angle.Degree.Value<Double>(_unchecked: 90)
             #expect((d / 2).underlying == 45)
         }
     }

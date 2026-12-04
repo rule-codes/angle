@@ -12,10 +12,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "Angle", targets: ["Angle"]),
-
-        .library(name: "Angle Foundation Integration", targets: ["Angle Foundation Integration"]),
-        .library(name: "Angle Test Support", targets: ["Angle Test Support"]),
+        .library(name: "Angle", targets: ["Angle"])
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/trigonometry", branch: "main"),
@@ -42,28 +39,12 @@ let package = Package(
             ],
             path: "Sources/Angle"
         ),
-
-        .target(
-            name: "Angle Foundation Integration",
-            dependencies: [
-                .target(name: "Angle")
-            ],
-            path: "Sources/Angle Foundation Integration"
-        ),
-        .target(
-            name: "Angle Test Support",
-            dependencies: [
-                .target(name: "Angle")
-            ],
-            path: "Tests/Support"
-        ),
         .testTarget(
             name: "Angle Tests",
             dependencies: [
                 .target(name: "Angle"),
                 .product(name: "Tagged", package: "tagged"),
                 .product(name: "Scale", package: "scale"),
-                .target(name: "Angle Test Support"),
             ],
             path: "Tests/Angle Tests"
         ),

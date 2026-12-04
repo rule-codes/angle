@@ -19,8 +19,9 @@ extension Angle.Phase {
     }
 
     @inlinable
-    public init?(degrees: Int) {
-        let normalized = ((degrees % 360) + 360) % 360
+    public init?<Degrees: BinaryInteger>(degrees: Degrees) {
+        let remainder = Int(exactly: degrees).map { $0 % 360 } ?? Int(degrees % 360)
+        let normalized = (remainder + 360) % 360
         guard normalized % 90 == 0 else { return nil }
         self.init(rawValue: normalized / 90)
     }

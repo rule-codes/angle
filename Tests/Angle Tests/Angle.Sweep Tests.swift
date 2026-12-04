@@ -8,8 +8,8 @@ extension `Angle.Sweep Tests` {
     @Suite struct `Directed angular sweep contracts` {
         @Test func `Signed sweeps preserve endpoints and direction`() throws {
             let sweep = try Angle.Sweep<Double>(
-                start: Radian(_unchecked: 5),
-                amount: Radian(_unchecked: -2)
+                start: Angle.Radian.Value(_unchecked: 5),
+                amount: Angle.Radian.Value(_unchecked: -2)
             )
             #expect(sweep.end.underlying == 3)
             let reverse = try sweep.reversed()
@@ -29,26 +29,26 @@ extension `Angle.Sweep Tests` {
         @Test(arguments: [Double.nan, .infinity, -.infinity])
         func `Nonfinite starts and amounts are rejected`(_ value: Double) {
             #expect(throws: Angle.Sweep<Double>.Error.nonfinite) {
-                try Angle.Sweep<Double>(start: Radian(_unchecked: value), amount: .zero)
+                try Angle.Sweep<Double>(start: Angle.Radian.Value(_unchecked: value), amount: .zero)
             }
             #expect(throws: Angle.Sweep<Double>.Error.nonfinite) {
-                try Angle.Sweep<Double>(start: .zero, amount: Radian(_unchecked: value))
+                try Angle.Sweep<Double>(start: .zero, amount: Angle.Radian.Value(_unchecked: value))
             }
         }
 
         @Test func `Overflowing endpoints are rejected`() {
             #expect(throws: Angle.Sweep<Double>.Error.nonfinite) {
                 try Angle.Sweep<Double>(
-                    start: Radian(_unchecked: .greatestFiniteMagnitude),
-                    amount: Radian(_unchecked: .greatestFiniteMagnitude)
+                    start: Angle.Radian.Value(_unchecked: .greatestFiniteMagnitude),
+                    amount: Angle.Radian.Value(_unchecked: .greatestFiniteMagnitude)
                 )
             }
         }
 
         @Test func `Coding revalidates the directed interval`() throws {
             let sweep = try Angle.Sweep<Double>(
-                start: Radian(_unchecked: 1),
-                amount: Radian(_unchecked: -3)
+                start: Angle.Radian.Value(_unchecked: 1),
+                amount: Angle.Radian.Value(_unchecked: -3)
             )
             #expect(
                 try JSONDecoder().decode(Angle.Sweep<Double>.self, from: JSONEncoder().encode(sweep))

@@ -3,8 +3,6 @@ public import Scale
 public import Tagged
 public import Trigonometry
 
-public typealias Degree<Scalar> = Angle.Degree.Value<Scalar>
-
 extension Tagged::Tagged where Tag == Angle.Degree, Underlying: BinaryFloatingPoint {
 
     @inlinable
@@ -39,19 +37,19 @@ extension Angle.Degree {
 
 extension Angle.Degree.Right {
     @inlinable
-    public var full: Degree<Scalar> { Degree(_unchecked: 90) }
+    public var full: Angle.Degree.Value<Scalar> { Angle.Degree.Value(_unchecked: 90) }
 
     @inlinable
-    public var half: Degree<Scalar> { Degree(_unchecked: 45) }
+    public var half: Angle.Degree.Value<Scalar> { Angle.Degree.Value(_unchecked: 45) }
 
     @inlinable
-    public var third: Degree<Scalar> { Degree(_unchecked: 30) }
+    public var third: Angle.Degree.Value<Scalar> { Angle.Degree.Value(_unchecked: 30) }
 
     @inlinable
-    public var quarter: Degree<Scalar> { Degree(_unchecked: 22.5) }
+    public var quarter: Angle.Degree.Value<Scalar> { Angle.Degree.Value(_unchecked: 22.5) }
 
-    public func fraction(_ coefficient: Rational) -> Degree<Scalar> {
-        Degree(_unchecked: (Rational(90) * coefficient).approximation(as: Scalar.self))
+    public func fraction(_ coefficient: Rational) -> Angle.Degree.Value<Scalar> {
+        Angle.Degree.Value(_unchecked: (Rational(90) * coefficient).approximation(as: Scalar.self))
     }
 }
 
@@ -65,19 +63,19 @@ extension Angle.Degree {
 
 extension Angle.Degree.Straight {
     @inlinable
-    public var full: Degree<Scalar> { Degree(_unchecked: 180) }
+    public var full: Angle.Degree.Value<Scalar> { Angle.Degree.Value(_unchecked: 180) }
 
     @inlinable
-    public var half: Degree<Scalar> { Degree(_unchecked: 90) }
+    public var half: Angle.Degree.Value<Scalar> { Angle.Degree.Value(_unchecked: 90) }
 
     @inlinable
-    public var third: Degree<Scalar> { Degree(_unchecked: 60) }
+    public var third: Angle.Degree.Value<Scalar> { Angle.Degree.Value(_unchecked: 60) }
 
     @inlinable
-    public var quarter: Degree<Scalar> { Degree(_unchecked: 45) }
+    public var quarter: Angle.Degree.Value<Scalar> { Angle.Degree.Value(_unchecked: 45) }
 
-    public func fraction(_ coefficient: Rational) -> Degree<Scalar> {
-        Degree(_unchecked: (Rational(180) * coefficient).approximation(as: Scalar.self))
+    public func fraction(_ coefficient: Rational) -> Angle.Degree.Value<Scalar> {
+        Angle.Degree.Value(_unchecked: (Rational(180) * coefficient).approximation(as: Scalar.self))
     }
 }
 
@@ -91,22 +89,22 @@ extension Angle.Degree {
 
 extension Angle.Degree.Full {
     @inlinable
-    public var full: Degree<Scalar> { Degree(_unchecked: 360) }
+    public var full: Angle.Degree.Value<Scalar> { Angle.Degree.Value(_unchecked: 360) }
 
     @inlinable
-    public var half: Degree<Scalar> { Degree(_unchecked: 180) }
+    public var half: Angle.Degree.Value<Scalar> { Angle.Degree.Value(_unchecked: 180) }
 
     @inlinable
-    public var third: Degree<Scalar> { Degree(_unchecked: 120) }
+    public var third: Angle.Degree.Value<Scalar> { Angle.Degree.Value(_unchecked: 120) }
 
     @inlinable
-    public var quarter: Degree<Scalar> { Degree(_unchecked: 90) }
+    public var quarter: Angle.Degree.Value<Scalar> { Angle.Degree.Value(_unchecked: 90) }
 
     @inlinable
-    public var sixth: Degree<Scalar> { Degree(_unchecked: 60) }
+    public var sixth: Angle.Degree.Value<Scalar> { Angle.Degree.Value(_unchecked: 60) }
 
-    public func fraction(_ coefficient: Rational) -> Degree<Scalar> {
-        Degree(_unchecked: (Rational(360) * coefficient).approximation(as: Scalar.self))
+    public func fraction(_ coefficient: Rational) -> Angle.Degree.Value<Scalar> {
+        Angle.Degree.Value(_unchecked: (Rational(360) * coefficient).approximation(as: Scalar.self))
     }
 }
 
@@ -158,16 +156,8 @@ extension Tagged::Tagged where Tag == Angle.Degree, Underlying: SignedNumeric {
 extension Tagged::Tagged where Tag == Angle.Degree, Underlying: BinaryFloatingPoint {
 
     @inlinable
-    public init(radians: Radian<Underlying>) {
-        self.init(_unchecked: radians.underlying * 180 / .pi)
-    }
-}
-
-extension Tagged::Tagged where Tag == Angle.Degree, Underlying: BinaryFloatingPoint {
-
-    @inlinable
-    public var radians: Radian<Underlying> {
-        Radian(degrees: self)
+    public var radians: Angle.Radian.Value<Underlying> {
+        Angle.Radian.Value(_unchecked: underlying * .pi / 180)
     }
 }
 
