@@ -32,7 +32,7 @@ extension Angle.Radian {
         public var sixth: Angle.Radian.Value<Scalar> { Angle.Radian.Value(_unchecked: .pi / 6) }
 
         public func fraction(_ coefficient: Rational) -> Angle.Radian.Value<Scalar> {
-            let value = coefficient.scaledApproximation(as: Scalar.self)
+            let value = coefficient.approximation(scaled: Scalar.self)
             return Angle.Radian.Value(
                 _unchecked: Scalar(
                     sign: .plus,
