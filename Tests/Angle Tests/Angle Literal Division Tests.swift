@@ -9,8 +9,7 @@ extension `Angle Literal Division Tests` {
     struct `A literal divided by a scalar stays a scalar` {
 
         static func weight<Scalar: BinaryFloatingPoint>(_ x: Scalar, _ d: Scalar) -> Scalar {
-            let w = 2 / ((1 - x * x) * d * d)
-            return w
+            return 2 / ((1 - x * x) * d * d)
         }
 
         @Test
