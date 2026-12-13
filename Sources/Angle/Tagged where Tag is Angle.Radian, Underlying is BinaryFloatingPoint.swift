@@ -27,3 +27,17 @@ extension Tagged::Tagged where Tag == Angle.Radian, Underlying: BinaryFloatingPo
         Self.normalized(self)
     }
 }
+
+extension Tagged::Tagged where Tag == Angle.Radian, Underlying: BinaryFloatingPoint {
+
+    @inlinable
+    public static var pi: Angle.Radian.Pi<Underlying> { .init() }
+}
+
+extension Tagged::Tagged where Tag == Angle.Radian, Underlying: BinaryFloatingPoint {
+
+    @inlinable
+    public var degrees: Angle.Degree.Value<Underlying> {
+        Angle.Degree.Value(_unchecked: underlying * 180 / .pi)
+    }
+}

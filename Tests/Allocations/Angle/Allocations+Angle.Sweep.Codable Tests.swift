@@ -11,7 +11,7 @@
         func `Angle Sweep encode by hand`() {
             let encoder = JSONEncoder()
             Self.record("Angle.Sweep.encode(to:)", expected: 11) {
-                Benchmark.consume(try? encoder.encode(Self.sweep))
+                do { Benchmark.consume(try encoder.encode(Self.sweep)) } catch {}
             }
         }
 
@@ -19,7 +19,7 @@
         func `Angle Sweep decode by hand`() {
             let decoder = JSONDecoder()
             Self.record("Angle.Sweep.init(from:)", expected: 14) {
-                Benchmark.consume(try? decoder.decode(Angle.Sweep<Double>.self, from: Self.encodedSweep))
+                do { Benchmark.consume(try decoder.decode(Angle.Sweep<Double>.self, from: Self.encodedSweep)) } catch {}
             }
         }
     }

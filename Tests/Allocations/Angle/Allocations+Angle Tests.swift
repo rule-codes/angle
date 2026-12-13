@@ -7,10 +7,16 @@
     import Testing
 
     extension Allocations {
-        static let radians: Angle.Radian.Value<Double> = Tagged(_unchecked: 1.25)
-        static let degrees: Angle.Degree.Value<Double> = Tagged(_unchecked: 72)
+        static let radians: Angle.Radian.Value<Double> = 1.25
+        static let degrees: Angle.Degree.Value<Double> = 72.0
         static let ratio = Scale<1, Double>(0.5)
-        static let sweep = try! Angle.Sweep<Double>(start: Self.radians, amount: Self.radians)
+        static let sweep: Angle.Sweep<Double> = {
+            do throws(Angle.Sweep<Double>.Error) {
+                return try Angle.Sweep<Double>(start: Self.radians, amount: Self.radians)
+            } catch {
+                preconditionFailure("A finite sweep is valid: \(error)")
+            }
+        }()
         static let quarter: Rational = 0.25
 
         @Test
@@ -71,7 +77,7 @@
         @Test
         func `Angle Sweep init by hand`() {
             Self.record("Angle.Sweep.init(start:amount:)", expected: 0) {
-                Benchmark.consume(try? Angle.Sweep<Double>(start: Self.radians, amount: Self.radians))
+                do throws(Angle.Sweep<Double>.Error) { Benchmark.consume(try Angle.Sweep<Double>(start: Self.radians, amount: Self.radians)) } catch {}
             }
         }
 
@@ -85,7 +91,7 @@
         @Test
         func `Angle Sweep reversed by hand`() {
             Self.record("Angle.Sweep.reversed()", expected: 0) {
-                Benchmark.consume(try? Self.sweep.reversed())
+                do throws(Angle.Sweep<Double>.Error) { Benchmark.consume(try Self.sweep.reversed()) } catch {}
             }
         }
 

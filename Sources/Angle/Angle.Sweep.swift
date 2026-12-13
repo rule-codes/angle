@@ -6,10 +6,6 @@ extension Angle {
         public let start: Angle.Radian.Value<Scalar>
         public let amount: Angle.Radian.Value<Scalar>
 
-        public enum Error: Swift::Error, Equatable, Sendable {
-            case nonfinite
-        }
-
         public init(
             start: Angle.Radian.Value<Scalar>,
             amount: Angle.Radian.Value<Scalar>
