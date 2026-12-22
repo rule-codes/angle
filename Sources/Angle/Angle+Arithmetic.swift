@@ -48,19 +48,3 @@ public func / <Scalar: FloatingPoint>(
 ) -> Angle.Degree.Value<Scalar> {
     Tagged::Tagged(_unchecked: lhs.underlying / rhs.value)
 }
-
-@inlinable
-public func + <Scalar: AdditiveArithmetic>(
-    lhs: Angle.Degree.Value<Scalar>,
-    rhs: Angle.Degree.Value<Scalar>
-) -> Angle.Degree.Value<Scalar> {
-    Tagged::Tagged(_unchecked: lhs.underlying + rhs.underlying)
-}
-
-@inlinable
-public func - <Scalar: AdditiveArithmetic>(
-    lhs: Angle.Degree.Value<Scalar>,
-    rhs: Angle.Degree.Value<Scalar>
-) -> Angle.Degree.Value<Scalar> {
-    Tagged::Tagged(_unchecked: lhs.underlying - rhs.underlying)
-}

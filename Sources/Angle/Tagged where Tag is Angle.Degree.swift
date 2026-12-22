@@ -17,15 +17,6 @@ extension Tagged::Tagged where Tag == Angle.Degree, Underlying: BinaryFloatingPo
     public static var full: Angle.Degree.Full<Underlying> { .init() }
 }
 
-extension Tagged::Tagged where Tag == Angle.Degree, Underlying: BinaryFloatingPoint {
-
-    @inlinable
-    public static var sixty: Self { Self(_unchecked: 60) }
-
-    @inlinable
-    public static var thirty: Self { Self(_unchecked: 30) }
-}
-
 extension Tagged::Tagged where Tag == Angle.Degree, Underlying: AdditiveArithmetic {
 
     @inlinable

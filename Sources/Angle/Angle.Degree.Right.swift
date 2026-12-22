@@ -25,3 +25,6 @@ extension Angle.Degree.Right {
         Angle.Degree.Value(_unchecked: (Rational(90) * coefficient).approximation(as: Scalar.self))
     }
 }
+
+extension Angle.Degree.Right: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Angle.Degree.Right: Swift.Hashable where Scalar: Swift.Hashable {}

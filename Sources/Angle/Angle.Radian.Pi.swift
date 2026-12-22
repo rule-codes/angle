@@ -38,3 +38,6 @@ extension Angle.Radian.Pi {
         )
     }
 }
+
+extension Angle.Radian.Pi: Swift.Equatable where Scalar: Swift.Equatable {}
+extension Angle.Radian.Pi: Swift.Hashable where Scalar: Swift.Hashable {}
