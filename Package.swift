@@ -43,6 +43,7 @@ let package = Package(
             name: "Angle Tests",
             dependencies: [
                 .target(name: "Angle"),
+                .product(name: "Rational", package: "rational"),
                 .product(name: "Tagged", package: "tagged"),
             ],
             path: "Tests/Angle Tests"
