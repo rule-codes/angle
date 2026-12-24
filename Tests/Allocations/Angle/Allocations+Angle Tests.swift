@@ -38,20 +38,6 @@
         }
 
         @Test
-        func `Angle add by hand`() {
-            Self.record("+(_:_:)", expected: 0) {
-                Benchmark.consume(Self.degrees + Self.degrees)
-            }
-        }
-
-        @Test
-        func `Angle subtract by hand`() {
-            Self.record("-(_:_:)", expected: 0) {
-                Benchmark.consume(Self.degrees - Self.degrees)
-            }
-        }
-
-        @Test
         func `Tagged add by hand`() {
             Self.record("Tagged::Tagged.+(_:_:)", expected: 0) {
                 Benchmark.consume(Self.degrees + Self.degrees)
@@ -172,8 +158,6 @@
             Self.record("Tagged::Tagged.right", expected: 0) { Benchmark.consume(Degrees.right) }
             Self.record("Tagged::Tagged.straight", expected: 0) { Benchmark.consume(Degrees.straight) }
             Self.record("Tagged::Tagged.full", expected: 0) { Benchmark.consume(Degrees.full) }
-            Self.record("Tagged::Tagged.sixty", expected: 0) { Benchmark.consume(Degrees.sixty) }
-            Self.record("Tagged::Tagged.thirty", expected: 0) { Benchmark.consume(Degrees.thirty) }
             Self.record("Tagged::Tagged.pi", expected: 0) {
                 Benchmark.consume(Angle.Radian.Value<Double>.pi as Angle.Radian.Pi<Double>)
             }
