@@ -20,6 +20,20 @@ extension `Angle.Phase Tests` {
             #expect(Angle.Phase(degrees: Int128(360) * Int128(Int64.max)) == .zero)
         }
 
+        @Test func `Each degree of two turns either way gives the phase of its place in the turn`() {
+            for degrees in -720...720 {
+                let place = (degrees % 360 + 360) % 360
+                let phase = place % 90 == 0 ? Angle.Phase(rawValue: place / 90) : nil
+                #expect(Angle.Phase(degrees: degrees) == phase)
+                #expect(Angle.Phase(degrees: Int128(Int.max) * 360 + Int128(degrees)) == phase)
+                #expect(Angle.Phase(degrees: Int128(Int.min) * 360 + Int128(degrees)) == phase)
+            }
+        }
+
+        @Test func `The phases are quarter turns apart`() {
+            #expect(Angle.Phase.allCases.map(\.degrees) == [0, 90, 180, 270])
+        }
+
         @Test func `Every phase round trips through degrees`() {
             for phase in Angle.Phase.allCases {
                 #expect(Angle.Phase(degrees: phase.degrees) == phase)

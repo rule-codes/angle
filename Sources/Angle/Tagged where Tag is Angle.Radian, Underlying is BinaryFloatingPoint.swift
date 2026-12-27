@@ -14,7 +14,7 @@ extension Tagged::Tagged where Tag == Angle.Radian, Underlying: BinaryFloatingPo
 
     @inlinable
     public static func normalized(_ angle: Self) -> Self {
-        let twoPi = Underlying.pi * 2
+        let twoPi = Underlying.pi + Underlying.pi
         var result = angle.underlying.truncatingRemainder(dividingBy: twoPi)
         if result < 0 {
             result += twoPi

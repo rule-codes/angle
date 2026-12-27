@@ -1,0 +1,23 @@
+[
+  {
+    "place": "Sources/Angle/Angle.Phase.swift init arithmetic",
+    "digest": "e48e75fe38dba7ef-e078eb1a96f6e25d",
+    "claim": "safe",
+    "reason": "The right side of `??` only runs where `Int(exactly: degrees)` gives nothing. The value then lies outside Int, so its type holds numbers far larger than 360.",
+    "writer": 9994
+  },
+  {
+    "place": "Sources/Angle/Angle.Sweep.swift init unseen",
+    "digest": "f28cbbf1006d4702-7cb98c13c1ed2687",
+    "claim": "safe",
+    "reason": "The call makes a case of an enum from a Context, whose initializer only stores the `codingPath` and the text it is given; neither has a condition.",
+    "writer": 9994
+  },
+  {
+    "place": "Sources/Angle/Tagged where Tag is Angle.Radian, Underlying is BinaryFloatingPoint.swift degrees arithmetic",
+    "digest": "6fc4b8cde42781a1-94187c4c19e84d11",
+    "claim": "safe",
+    "reason": "Underlying is a BinaryFloatingPoint: 180 is a whole number that each such type holds or rounds, and its product rounds or becomes infinite, but never stops the program.",
+    "writer": 9994
+  }
+]

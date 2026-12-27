@@ -58,7 +58,7 @@ extension Tagged::Tagged where Tag == Angle.Degree, Underlying: SignedNumeric {
 
     @inlinable
     public static prefix func - (value: Self) -> Self {
-        value.map { -$0 }
+        Self(_unchecked: -value.underlying)
     }
 }
 

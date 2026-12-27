@@ -19,7 +19,7 @@ extension Angle.Radian.Pi {
     public var quarter: Angle.Radian.Value<Scalar> { Angle.Radian.Value(_unchecked: .pi / 4) }
 
     @inlinable
-    public var two: Angle.Radian.Value<Scalar> { Angle.Radian.Value(_unchecked: .pi * 2) }
+    public var two: Angle.Radian.Value<Scalar> { Angle.Radian.Value(_unchecked: .pi + .pi) }
 
     @inlinable
     public var third: Angle.Radian.Value<Scalar> { Angle.Radian.Value(_unchecked: .pi / 3) }

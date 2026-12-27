@@ -15,15 +15,24 @@ extension Angle.Phase {
 
     @inlinable
     public var degrees: Int {
-        rawValue * 90
+        switch self {
+        case .zero: 0
+        case .quarter: 90
+        case .half: 180
+        case .threeQuarter: 270
+        }
     }
 
     @inlinable
     public init?<Degrees: BinaryInteger>(degrees: Degrees) {
-        let remainder = Int(exactly: degrees).map { $0 % 360 } ?? Int(degrees % 360)
-        let normalized = (remainder + 360) % 360
-        guard normalized % 90 == 0 else { return nil }
-        self.init(rawValue: normalized / 90)
+        let remainder = (Int(exactly: degrees) ?? Int(truncatingIfNeeded: degrees % 360)) % 360
+        switch remainder {
+        case 0: self = .zero
+        case 90, -270: self = .quarter
+        case 180, -180: self = .half
+        case 270, -90: self = .threeQuarter
+        default: return nil
+        }
     }
 }
 
